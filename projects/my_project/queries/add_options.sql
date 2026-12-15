@@ -9,3 +9,7 @@
    The library version: projects/library_example/queries/add_author_options.sql
    Write your SQL below this comment. */
 
+-- queries/add_options.sql: the regions to choose from, by name
+SELECT region_id, name
+FROM regions
+ORDER BY name;

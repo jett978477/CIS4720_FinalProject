@@ -6,3 +6,9 @@
    The library version: projects/library_example/queries/detail_related.sql
    Write your SQL below this comment. */
 
+-- queries/detail_related.sql: every hike of this trail, newest first
+SELECT h.hiked_on AS "Date", h.minutes AS "Minutes",
+       COALESCE(h.rating, 'Not rated') AS "Rating"
+FROM hikes h
+WHERE h.trail_id = :id
+ORDER BY h.hiked_on DESC;

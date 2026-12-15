@@ -2,30 +2,29 @@
 # the guide (docs/04-write-your-sql.md). Change only the text inside the
 # quotes. projects/library_example/settings.py shows every one filled in.
 
-SITE_NAME = "My Capstone Project"            # the name at the top of every page
-TAGLINE = "One sentence about what this site keeps track of."
-ICON = "database"                            # any icon name from icons.getbootstrap.com
+SITE_NAME = "Trail Log"
+TAGLINE = "A log of the trails I have hiked, with ratings and times."
+ICON = "compass"                             # any icon name from icons.getbootstrap.com
 
-YOUR_NAME = "Your Name"
-COURSE = "CIS 4720"                          # or CIS 2020
-GITHUB_URL = ""                              # your repository address, once you have one
+YOUR_NAME = "Your Real Name"
+COURSE = "CIS 4720"
+GITHUB_URL = "https://github.com/jett978477/CIS4720_FinalProject"
 
-# What one row on the Browse page is called, for example "recipe" and "recipes"
-ITEM = "item"
-ITEMS = "items"
+ITEM = "trail"
+ITEMS = "trails"
 
-BROWSE_TITLE = "All items"
-BROWSE_INTRO = "Every item, in order. Click one to see its details."
+BROWSE_TITLE = "All trails"
+BROWSE_INTRO = "Every trail, A to Z. Click one to see its details and hike history."
 
-DETAIL_RELATED_TITLE = "Related rows"
-DETAIL_RELATED_EMPTY = "Nothing related to this one yet."
+DETAIL_RELATED_TITLE = "Hikes"
+DETAIL_RELATED_EMPTY = "This trail has not been hiked yet."
 
-SEARCH_HINT = "Search by name"
+SEARCH_HINT = "Search by trail or region"
 
-REPORT_TITLE = "Summary"
-REPORT_INTRO = "One sentence about what this report counts or averages."
+REPORT_TITLE = "Ratings by difficulty"
+REPORT_INTRO = "How many hikes and what average rating each difficulty level gets."
 
-ADD_TITLE = "Add an item"
+ADD_TITLE = "Add a trail"
 
 # One entry for each box on the Add page, in the order they should appear.
 # The name must match a placeholder in queries/add.sql (name "title" fills
@@ -43,4 +42,11 @@ ADD_TITLE = "Add an item"
 #        "options": "queries/add_options.sql", "required": True},
 #       {"name": "pages", "label": "Pages", "type": "number"},
 #   ]
-ADD_FORM = []
+# settings.py
+ADD_FORM = [
+    {"name": "name", "label": "Trail name", "type": "text", "required": True},
+    {"name": "region_id", "label": "Region", "type": "select",
+     "options": "queries/add_options.sql", "required": True},
+    {"name": "length_miles", "label": "Length (miles)", "type": "number", "required": True},
+    {"name": "difficulty", "label": "Difficulty", "type": "text", "required": True},
+]

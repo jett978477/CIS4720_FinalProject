@@ -7,3 +7,9 @@
    The library version: projects/library_example/queries/list.sql
    Write your SQL below this comment. */
 
+-- queries/list.sql: every trail with its region name, A to Z
+SELECT t.trail_id AS id, t.name AS "Trail", r.name AS "Region",
+       t.length_miles AS "Miles", t.difficulty AS "Difficulty"
+FROM trails t
+JOIN regions r ON r.region_id = t.region_id
+ORDER BY t.name;

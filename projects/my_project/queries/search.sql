@@ -10,3 +10,11 @@
    The library version: projects/library_example/queries/search.sql
    Write your SQL below this comment. */
 
+-- queries/search.sql: trails whose name or region matches the search words
+SELECT t.trail_id AS id, t.name AS "Trail", r.name AS "Region",
+       t.difficulty AS "Difficulty"
+FROM trails t
+JOIN regions r ON r.region_id = t.region_id
+WHERE t.name LIKE '%' || :term || '%'
+   OR r.name LIKE '%' || :term || '%'
+ORDER BY t.name;

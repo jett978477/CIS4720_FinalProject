@@ -7,3 +7,10 @@
    The library version: projects/library_example/queries/detail.sql
    Write your SQL below this comment. */
 
+-- queries/detail.sql: one trail with its region and how often it was hiked
+SELECT t.trail_id AS id, t.name AS "Trail", r.name AS "Region",
+       r.state AS "State", t.length_miles AS "Miles",
+       (SELECT COUNT(*) FROM hikes h WHERE h.trail_id = t.trail_id) AS "Times hiked"
+FROM trails t
+JOIN regions r ON r.region_id = t.region_id
+WHERE t.trail_id = :id;

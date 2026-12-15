@@ -7,3 +7,7 @@
    The library version: projects/library_example/queries/add.sql
    Write your SQL below this comment. */
 
+
+-- queries/add.sql: save the form as a new trail
+INSERT INTO trails (name, region_id, length_miles, difficulty)
+VALUES (:name, :region_id, :length_miles, :difficulty);
