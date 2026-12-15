@@ -5,9 +5,9 @@ SITE_NAME = "Game Collection Logger"         # the name at the top of every page
 TAGLINE = "Track the games I own, what I am playing now, and how many hours I have put in."
 ICON = "controller"                          # any icon name from icons.getbootstrap.com
 
-YOUR_NAME = "Student Name"                   # <-- replace with your own name
+YOUR_NAME = "Jett White"                   # <-- replace with your own name
 COURSE = "CIS 4720"                          # or CIS 2020
-GITHUB_URL = ""                              # your repository address, once you have one
+GITHUB_URL = "https://github.com/jett978477/CIS4720_FinalProject"                 # your repository address, once you have one
 
 # What one row on the Browse page is called, for example "recipe" and "recipes"
 ITEM = "game"
