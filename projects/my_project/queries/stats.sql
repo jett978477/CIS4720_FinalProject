@@ -1,17 +1,14 @@
-/* stats.sql   HOME PAGE: the numbers across the top      (Part 4, Step 5 of the guide)
+/* stats.sql   HOME PAGE: the numbers across the top
    Returns ONE row. Each column becomes one number on the page, and the
    column's alias (the name after AS, in double quotes) is its label.
    Placeholders: none.
    Each number comes from its own small SELECT inside parentheses,
-   called a subquery.
+   called a subquery. */
 
-   The library version: projects/library_example/queries/stats.sql
-   Write your SQL below this comment. */
-
--- queries/stats.sql: the home page numbers, including an average
--- four numbers for the home page: trips, members, sign-ups not paid yet, and the average fee
+-- four numbers for the home page: games owned, how many are still unplayed,
+-- all hours logged, and money spent (the last two are rounded sums)
 SELECT
-    (SELECT COUNT(*) FROM offroad_trip)                AS "Trips",
-    (SELECT COUNT(*) FROM member)                      AS "Members",
-    (SELECT COUNT(*) FROM signup WHERE paid = 0)       AS "Unpaid sign-ups",
-    (SELECT ROUND(AVG(trip_fee), 2) FROM offroad_trip) AS "Average trip fee ($)";
+    (SELECT COUNT(*) FROM games)                                AS "Games owned",
+    (SELECT COUNT(*) FROM games WHERE status = 'Backlog')       AS "In the backlog",
+    (SELECT ROUND(SUM(hours), 1) FROM play_sessions)            AS "Hours played",
+    (SELECT ROUND(SUM(price_paid), 2) FROM games)               AS "Total spent ($)";

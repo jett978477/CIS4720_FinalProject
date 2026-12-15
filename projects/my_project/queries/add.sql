@@ -1,13 +1,12 @@
-/* add.sql   ADD PAGE: saves the form as a new row      (Part 4, Step 11 of the guide)
-   One INSERT. Each placeholder matches the "name" of a box in ADD_FORM in
-   settings.py: a box named "title" fills :title. An empty box arrives as
-   NULL. Leave the primary key out, so SQLite numbers the new row itself.
-   Placeholders: one for each box in ADD_FORM, written :name
+/* add.sql   ADD PAGE: saves the form as a new row
+   One INSERT. Each placeholder matches the "name" of a box in ADD_FORM
+   in settings.py: the Title box fills :title, the Studio dropdown fills
+   :studio_id, and so on. An empty box arrives as NULL.
+   game_id is left out, so SQLite numbers the new row itself, and status
+   is left out so the new game starts as 'Backlog' (the column default).
+   The check_game_year and check_game_rating triggers in schema.sql run
+   before this INSERT and can refuse it. */
 
-   The library version: projects/library_example/queries/add.sql
-   Write your SQL below this comment. */
-
-
--- queries/add.sql: save the form as a new trail
-INSERT INTO trails (name, region_id, length_miles, difficulty)
-VALUES (:name, :region_id, :length_miles, :difficulty);
+-- save the form as a new game in the collection
+INSERT INTO games (title, studio_id, platform_id, genre, release_year, purchase_date, price_paid, rating)
+VALUES (:title, :studio_id, :platform_id, :genre, :release_year, :purchase_date, :price_paid, :rating);
